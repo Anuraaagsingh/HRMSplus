@@ -1,17 +1,16 @@
 "use client";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
-import { LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface FeatureCardProps {
-  icon: LucideIcon;
+  icon: React.ReactNode;
   title: string;
   description: string;
   className?: string;
 }
 
-export function FeatureCard({ icon: Icon, title, description, className }: FeatureCardProps) {
+export function FeatureCard({ icon, title, description, className }: FeatureCardProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
@@ -24,7 +23,7 @@ export function FeatureCard({ icon: Icon, title, description, className }: Featu
         <CardHeader>
           <div className="flex items-center gap-3">
             <div className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-primary/10 text-primary">
-              <Icon className="h-5 w-5" />
+              {icon}
             </div>
             <CardTitle className="text-base">{title}</CardTitle>
           </div>

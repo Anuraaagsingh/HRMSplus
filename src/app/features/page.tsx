@@ -4,12 +4,12 @@ import { UserPlus, CreditCard, Calendar, BarChart3, FileText, PieChart } from "l
 
 export default function FeaturesPage() {
   const features = [
-    { title: "Employee Onboarding", desc: "Smooth onboarding journeys for new hires", icon: UserPlus },
-    { title: "Payroll Management", desc: "Accurate, timely payroll processing", icon: CreditCard },
-    { title: "Attendance & Leave Tracking", desc: "Track presence and PTO with ease", icon: Calendar },
-    { title: "Performance Reviews", desc: "Structured reviews and goal tracking", icon: BarChart3 },
-    { title: "Document Management", desc: "Centralized, secure document storage", icon: FileText },
-    { title: "Analytics Dashboard", desc: "Actionable insights for leaders", icon: PieChart },
+    { title: "Employee Onboarding", desc: "Smooth onboarding journeys for new hires", icon: <UserPlus className="h-5 w-5" /> },
+    { title: "Payroll Management", desc: "Accurate, timely payroll processing", icon: <CreditCard className="h-5 w-5" /> },
+    { title: "Attendance & Leave Tracking", desc: "Track presence and PTO with ease", icon: <Calendar className="h-5 w-5" /> },
+    { title: "Performance Reviews", desc: "Structured reviews and goal tracking", icon: <BarChart3 className="h-5 w-5" /> },
+    { title: "Document Management", desc: "Centralized, secure document storage", icon: <FileText className="h-5 w-5" /> },
+    { title: "Analytics Dashboard", desc: "Actionable insights for leaders", icon: <PieChart className="h-5 w-5" /> },
   ];
 
   return (
