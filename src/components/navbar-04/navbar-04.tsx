@@ -12,7 +12,7 @@ const Navbar04Page = () => {
         <div className="h-full flex items-center justify-between mx-auto px-4">
           <Link href="/" className="flex items-center gap-2 no-underline">
             <Logo />
-            <span className="font-extrabold tracking-tight">HRMS+</span>
+            <span className="font-extrabold tracking-tight text-lg">HRMS+</span>
           </Link>
 
           {/* Desktop Menu */}
