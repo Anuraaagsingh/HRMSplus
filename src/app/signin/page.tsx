@@ -13,7 +13,7 @@ export default function SignInPage() {
       <div className="absolute top-0 left-0 w-full h-screen -z-10">
         <div
           data-us-project="Ms5OzWcCBeozENeS1oo0"
-          className="w-full h-full"
+          className="w-full h-full bg-gradient-to-br from-[#0F0F0F] via-[#0B0218] to-[#000000]"
           style={{ width: "100%", height: "100%" }}
         />
       </div>
@@ -88,14 +88,27 @@ export default function SignInPage() {
       {/* UnicornStudio script loader and safe init */}
       <Script
         src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v1.4.33/dist/unicornStudio.umd.js"
-        strategy="afterInteractive"
+        strategy="lazyOnload"
         onLoad={() => {
           try {
-            if (typeof window !== "undefined" && (window as any).UnicornStudio) {
+            const mediaQuery = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+            const motionOK = !(mediaQuery && mediaQuery.matches);
+            const conn = (navigator as any).connection;
+            const goodNet = conn ? (!conn.saveData && (conn.effectiveType === "4g" || conn.effectiveType === "wifi")) : true;
+
+            const shouldInit = motionOK && goodNet;
+
+            if (shouldInit && typeof window !== "undefined" && (window as any).UnicornStudio) {
               const us = (window as any).UnicornStudio;
               if (!us.isInitialized) {
                 us.init();
                 us.isInitialized = true;
+              }
+            } else {
+              // Keep the gradient fallback background if UnicornStudio is not initialized
+              const el = document.querySelector('[data-us-project]');
+              if (el) {
+                (el as HTMLElement).style.backgroundImage = (el as HTMLElement).style.backgroundImage || "";
               }
             }
           } catch (e) {

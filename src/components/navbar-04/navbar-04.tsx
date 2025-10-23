@@ -8,7 +8,7 @@ import Link from "next/link";
 const Navbar04Page = () => {
   return (
     <div className="">
-      <nav className="fixed top-6 inset-x-4 h-16 bg-background/70 backdrop-blur-md border dark:border-slate-700/70 max-w-(--breakpoint-xl) mx-auto rounded-full text-black dark:text-white z-50">
+      <nav className="fixed top-6 left-0 right-0 h-16 bg-background/70 backdrop-blur-md border dark:border-slate-700/70 max-w-(--breakpoint-xl) mx-auto rounded-full text-black dark:text-white z-50">
         <div className="h-full flex items-center justify-between mx-auto px-4">
           <Link href="/" className="flex items-center gap-2 no-underline">
             <Logo />
@@ -19,15 +19,14 @@ const Navbar04Page = () => {
           <NavMenu className="hidden md:block" />
 
           <div className="flex items-center gap-3">
-            <Button
-              asChild
-              variant="outline"
-              className="hidden sm:inline-flex rounded-full text-black dark:text-white"
-            >
-              <Link href="/signin">Sign In</Link>
-            </Button>
-            <Button className="rounded-full text-black dark:text-white">Get Started</Button>
-            <ThemeToggle />
+            {/* Desktop actions */}
+            <div className="hidden md:flex items-center gap-3">
+              <Button asChild variant="outline" className="rounded-full text-black dark:text-white">
+                <Link href="/signin">Sign In</Link>
+              </Button>
+              <Button className="rounded-full text-black dark:text-white">Get Started</Button>
+              <ThemeToggle />
+            </div>
 
             {/* Mobile Menu */}
             <div className="md:hidden">

@@ -24,20 +24,22 @@ export function PricingFlipSection() {
   ];
 
   return (
-    <Section>
+    <Section className="bg-background">
       <h2 className="text-3xl md:text-4xl font-bold mb-6 text-white">Flip Cards Pricing</h2>
       <p className="text-white/80 mb-8 max-w-2xl">
         Hover a card to flip and see features with the "Start today" action.
       </p>
-      <div className="grid md:grid-cols-3 gap-4 place-items-center">
+      {/* Mobile: horizontal snap scroll; Desktop: 3-column grid */}
+      <div className="flex gap-4 overflow-x-auto -mx-4 px-4 snap-x snap-mandatory md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
         {plans.map((p) => (
-          <CardFlip
-            key={p.name}
-            title={p.name}
-            subtitle={p.price}
-            description={p.description}
-            features={p.features}
-          />
+          <div key={p.name} className="flex-none md:flex-auto snap-start min-w-[280px] sm:min-w-[300px]">
+            <CardFlip
+              title={p.name}
+              subtitle={p.price}
+              description={p.description}
+              features={p.features}
+            />
+          </div>
         ))}
       </div>
     </Section>

@@ -4,6 +4,7 @@ import Section from "@/components/layout/section";
 
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 export function ImageCarouselSection({
   images = [
@@ -56,10 +57,13 @@ export function ImageCarouselSection({
               transition={{ duration: 0.5 }}
               className="absolute inset-0"
             >
-              <img
+              <Image
                 src={current.src}
                 alt={current.alt}
-                className="h-full w-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 1024px"
+                priority={index === 0}
+                className="object-cover"
               />
             </motion.div>
           </AnimatePresence>
